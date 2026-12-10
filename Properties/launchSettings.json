@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "PatiRota": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5096",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}

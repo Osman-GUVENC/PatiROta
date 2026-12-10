@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.db
+*.db-*
+*.user
+.env
+node_modules/
+TestResults/
