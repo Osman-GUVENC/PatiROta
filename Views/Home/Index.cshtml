@@ -1,0 +1,55 @@
+@model ClinicHome
+@{ ViewData["Title"] = "Veteriner Kliniği"; }
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span></span> @Model.Clinic.Name</p>
+        <h1>Dostunuzun sağlığı<br> <em>takibinizde.</em></h1>
+        <p class="hero-description">Kliniğimizden randevu alın, muayene notlarını ve yaklaşan aşı tarihlerini tek yerden takip edin.</p>
+        <div class="actions">
+            @if (User.IsInRole(Roles.Member))
+            {
+                <a class="btn btn-primary" href="/randevular/yeni">Randevu al <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-outline" href="/hayvanlar">Hayvanlarım</a>
+            }
+            else if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-primary" href="/randevular">Randevular <span aria-hidden="true">↗</span></a>
+            }
+            else
+            {
+                <a class="btn btn-primary" href="/hesap/giris?returnUrl=%2Frandevular%2Fyeni">Randevu al <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-outline" href="#hizmetler">Hizmetleri gör</a>
+            }
+        </div>
+    </div>
+    <div class="hero-media">
+        <img src="/img/klinik.png" alt="Veteriner hekim muayene masasında bir köpeği kontrol ediyor" fetchpriority="high">
+    </div>
+</section>
+<section class="info-strip" aria-label="Klinik bilgileri">
+    <div><span class="info-symbol" aria-hidden="true">◷</span><div><strong>@Model.Clinic.Opens.ToString("HH:mm") – @Model.Clinic.Closes.ToString("HH:mm")</strong><small>@(Model.Clinic.SundayOpen ? "Her gün" : "Pazartesi – Cumartesi")</small></div></div>
+    <div><span class="info-symbol" aria-hidden="true">◉</span><div><strong>@Model.Clinic.Address</strong><small>Klinik adresi</small></div></div>
+    <div><span class="info-symbol" aria-hidden="true">✚</span><div><strong>Online randevu</strong><small>Uygun hekimi ve saati seçin</small></div></div>
+</section>
+<section class="section" id="hizmetler">
+    <div class="page-head"><div><p class="eyebrow">KLİNİK HİZMETLERİ</p><h2>Hizmetlerimiz</h2></div></div>
+    @if (Model.Services.Count == 0) { <div class="empty">Henüz randevuya açık hizmet bulunmuyor.</div> }
+    <div class="cards">
+        @foreach (var service in Model.Services)
+        {
+            <article class="panel service-card">
+                <span class="info-symbol" aria-hidden="true">✚</span>
+                <h3>@service.Name</h3><p>@service.Description</p>
+                <div class="service-meta"><span>@service.DurationMinutes dk</span><strong>@service.Price.ToString("N2") ₺</strong></div>
+                @if (User.IsInRole(Roles.Member)) { <a class="link" href="/randevular/yeni?serviceId=@service.Id">Randevu al →</a> }
+            </article>
+        }
+    </div>
+</section>
+<section class="section" id="klinik">
+    <div class="page-head"><div><h2>Veteriner hekimler</h2></div></div>
+    @if (Model.Veterinarians.Count == 0) { <div class="empty">Henüz listelenen hekim yok.</div> }
+    <div class="cards">
+        @foreach (var v in Model.Veterinarians) { <article class="panel"><h3>@v.Name</h3><p class="muted">@v.Specialty</p></article> }
+    </div>
+</section>

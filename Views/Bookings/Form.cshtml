@@ -1,0 +1,29 @@
+@model BookingInput
+@{
+    ViewData["Title"] = ViewBag.Id is null ? "Randevu al" : "Randevuyu düzenle";
+    var starts = Model.StartsAt?.ToString("yyyy-MM-ddTHH:mm:ss");
+    var date = Model.StartsAt is { } time ? DateOnly.FromDateTime(time) : ClinicClock.Today;
+}
+<section class="narrow section">
+    <a class="back" href="/randevular">← Randevular</a>
+    <header class="page-head"><div><h1>@ViewData["Title"]</h1><p class="muted">Saatler Türkiye saatine göre gösterilir.</p></div></header>
+    <form method="post" class="panel fields" data-booking data-id="@ViewBag.Id">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="validation" role="alert"></div>
+        <label for="PetId">Evcil hayvan</label>
+        <select asp-for="PetId" asp-items="ViewBag.Pets" class="form-select" required><option value="">Hayvan seçin</option></select>
+        @if (User.IsInRole(Roles.Member)) { <a href="/hayvanlar/yeni">Yeni evcil hayvan ekle</a> }
+        <label for="ServiceId">Hizmet</label>
+        <select asp-for="ServiceId" asp-items="ViewBag.Services" class="form-select" required><option value="">Hizmet seçin</option></select>
+        <label for="day">Tarih</label>
+        <input class="form-control" id="day" type="date" required value="@date.ToString("yyyy-MM-dd")"
+               min="@ClinicClock.Today.ToString("yyyy-MM-dd")" max="@ClinicClock.Today.AddDays(60).ToString("yyyy-MM-dd")">
+        <label for="slot">Hekim ve saat</label>
+        <select class="form-select" id="slot" required><option value="">Önce hizmet seçin</option></select>
+        <p class="muted" id="slot-info" role="status"></p>
+        <input id="VeterinarianId" name="VeterinarianId" type="hidden" value="@Model.VeterinarianId">
+        <input id="StartsAt" name="StartsAt" type="hidden" value="@starts">
+        <noscript><p>Uygun saatleri listelemek için JavaScript’i etkinleştirin.</p></noscript>
+        <div class="actions"><button class="btn btn-primary" type="submit" id="book-submit" disabled>Randevuyu kaydet</button></div>
+    </form>
+</section>

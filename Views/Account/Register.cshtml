@@ -1,0 +1,12 @@
+@model RegisterInput
+@{ ViewData["Title"] = "Kayıt ol"; }
+<section class="narrow section">
+    <header class="page-head"><div><p class="eyebrow">PATİROTA HESABI</p><h1>Hesap oluştur</h1></div></header>
+    <form asp-action="Register" method="post" class="panel fields" data-register>
+        <div asp-validation-summary="All" class="validation" role="alert"></div>
+        <label asp-for="Email"></label><input asp-for="Email" class="form-control" type="email" required maxlength="150" autocomplete="email">
+        <label asp-for="Password"></label><input asp-for="Password" class="form-control" required minlength="8" maxlength="100" autocomplete="new-password">
+        <label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" class="form-control" required minlength="8" autocomplete="new-password">
+        <div class="actions"><button class="btn btn-primary">Kayıt ol</button><a href="/hesap/giris">Giriş yap</a></div>
+    </form>
+</section>

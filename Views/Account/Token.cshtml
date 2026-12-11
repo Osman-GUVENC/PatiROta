@@ -1,0 +1,21 @@
+@{ ViewData["Title"] = "MCP bağlantısı"; }
+<section class="narrow section">
+    <header class="page-head"><div><p class="eyebrow">HESAP</p><h1>MCP bağlantısı</h1></div></header>
+    <div class="panel fields">
+        <p>Bir MCP istemcisiyle uygun saatleri arayın, aşı takvimini okuyun ve randevu oluşturun.</p>
+        <dl><dt>Sunucu adresi</dt><dd><code>@Context.Request.Scheme://@Context.Request.Host/mcp</code></dd><dt>Bağlantı türü</dt><dd>Streamable HTTP</dd></dl>
+        @if (ViewBag.Secret is string secret)
+        {
+            <label for="mcp-value">Authorization başlığı. Anahtar yalnızca bir kez gösterilir.</label>
+            <input id="mcp-value" class="form-control" value="Bearer @secret" readonly>
+        }
+        @if (ViewBag.Expires is DateTime expires && expires > DateTime.UtcNow)
+        {
+            <p class="muted">Geçerlilik sonu (Türkiye saati) @TimeZoneInfo.ConvertTimeFromUtc(expires, TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul")).ToString("dd.MM.yyyy HH:mm")</p>
+        }
+        <div class="actions">
+            <form asp-action="IssueToken" method="post"><button class="btn btn-primary">Yeni anahtar üret</button></form>
+            <form asp-action="RevokeToken" method="post"><button class="btn btn-outline">Anahtarı iptal et</button></form>
+        </div>
+    </div>
+</section>

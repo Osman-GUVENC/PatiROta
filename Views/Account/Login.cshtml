@@ -1,0 +1,12 @@
+@model LoginInput
+@{ ViewData["Title"] = "Giriş yap"; }
+<section class="narrow section">
+    <header class="page-head"><div><p class="eyebrow">PATİROTA HESABI</p><h1>Giriş yap</h1></div></header>
+    <form asp-action="Login" method="post" class="panel fields">
+        <div asp-validation-summary="All" class="validation" role="alert"></div>
+        <input asp-for="ReturnUrl" type="hidden">
+        <label asp-for="Email"></label><input asp-for="Email" class="form-control" type="email" required autocomplete="email">
+        <label asp-for="Password"></label><input asp-for="Password" class="form-control" required autocomplete="current-password">
+        <div class="actions"><button class="btn btn-primary">Giriş yap</button><a href="/hesap/kayit">Hesap oluştur</a></div>
+    </form>
+</section>

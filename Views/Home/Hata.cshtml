@@ -1,0 +1,7 @@
+@model int
+@{ ViewData["Title"] = "İşlem tamamlanamadı"; }
+<div class="empty section">
+    <h1>@(Model == 404 ? "Sayfa bulunamadı" : Model == 403 ? "Bu sayfaya erişim yetkiniz yok" : Model == 401 ? "Oturum açmanız gerekiyor" : "İşlem tamamlanamadı")</h1>
+    <p>Durum kodu @Model</p>
+    <a class="btn btn-primary" href="/">Ana sayfaya dön</a>
+</div>

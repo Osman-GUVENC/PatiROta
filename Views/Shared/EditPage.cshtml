@@ -1,0 +1,59 @@
+@model EditPage
+@{ ViewData["Title"] = Model.Title; }
+<section class="narrow section">
+    <a class="back" href="@Model.BackUrl">← Geri dön</a>
+    <header class="page-head"><div><h1>@Model.Title</h1>@if (Model.Hint is not null) { <p class="muted">@Model.Hint</p> }</div></header>
+    <form method="post" class="panel fields">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="validation" role="alert"></div>
+        @foreach (var field in Model.Fields)
+        {
+            if (field.Type == "checkbox")
+            {
+                <label class="check"><input type="checkbox" name="@field.Name" value="true" checked="@(field.Value == "True")"> @field.Label</label>
+                <input type="hidden" name="@field.Name" value="false">
+            }
+            else if (field.Type == "checklist")
+            {
+                <fieldset><legend>@field.Label</legend>
+                    @foreach (var option in field.Choices ?? [])
+                    {
+                        <label class="check"><input type="checkbox" name="@field.Name" value="@option.Value" checked="@(field.Selected?.Contains(option.Value) == true)"> @option.Label</label>
+                    }
+                </fieldset>
+            }
+            else
+            {
+                <label for="@field.Name">@field.Label</label>
+                if (field.Type == "select")
+                {
+                    <select id="@field.Name" name="@field.Name" class="form-select" required="@field.Required">
+                        <option value="">Seçin</option>
+                        @foreach (var option in field.Choices ?? []) { <option value="@option.Value" selected="@(field.Value == option.Value)">@option.Label</option> }
+                    </select>
+                }
+                else if (field.Type == "textarea")
+                {
+                    <textarea name="@field.Name" id="@field.Name" class="form-control" rows="4" required="@field.Required" maxlength="@field.Max">@field.Value</textarea>
+                }
+                else if (field.Type == "decimal")
+                {
+                    <input class="form-control" id="@field.Name" name="@field.Name" value="@field.Value" inputmode="decimal"
+                           pattern="[0-9]+(,[0-9]{1,2})?" required="@field.Required" data-decimal data-min="@field.Min" data-max="@field.Max">
+                }
+                else if (field.Type == "password")
+                {
+                    <input class="form-control" id="@field.Name" name="@field.Name" type="password" required="@field.Required"
+                           minlength="@field.Min" maxlength="@field.Max" autocomplete="new-password">
+                }
+                else
+                {
+                    <input class="form-control" id="@field.Name" name="@field.Name" type="@field.Type" value="@field.Value"
+                           required="@field.Required" min="@field.Min" max="@(field.Type == "text" || field.Type == "email" ? null : field.Max)"
+                           maxlength="@(field.Type == "text" || field.Type == "email" ? field.Max : null)">
+                }
+            }
+        }
+        <div class="actions"><button type="submit" class="btn btn-primary">Kaydet</button><a class="btn btn-outline" href="@Model.BackUrl">Vazgeç</a></div>
+    </form>
+</section>

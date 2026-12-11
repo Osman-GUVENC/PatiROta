@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@(ViewData["Title"] ?? "Veteriner Kliniği") · PatiRota</title>
+    <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/site.css" asp-append-version="true">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="topbar">
+    <div class="shell nav-shell">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✚</span>Pati<span>Rota</span></a>
+        <nav class="site-nav" aria-label="Ana menü">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a href="/randevular">Randevular</a>
+                <a href="/hayvanlar">@(User.IsInRole(Roles.Member) ? "Hayvanlarım" : "Hastalar")</a>
+                @if (User.IsInRole(Roles.Admin)) { <a href="/yonetim">Yönetim</a> }
+                @if (User.IsInRole(Roles.Member)) { <a href="/hesap/mcp">MCP</a> }
+                <form asp-controller="Account" asp-action="Logout" method="post"><button class="btn btn-outline" type="submit">Çıkış yap</button></form>
+            }
+            else
+            {
+                <a class="public-nav" href="/#hizmetler">Hizmetler</a>
+                <a class="public-nav" href="/#klinik">Klinik</a>
+                <a class="btn btn-outline" href="/hesap/giris">Giriş yap</a>
+                <a class="btn btn-primary" href="/hesap/kayit">Kayıt ol</a>
+            }
+        </nav>
+    </div>
+</header>
+<main class="shell" id="main">
+    @if (TempData["Notice"] is string notice) { <div class="feedback success" role="status">@notice</div> }
+    @if (TempData["Error"] is string error) { <div class="feedback error" role="alert">@error</div> }
+    @RenderBody()
+</main>
+<footer><div class="shell footer-inner"><strong>PatiRota</strong><span>Veteriner kliniği randevu ve hasta takibi</span></div></footer>
+<script src="/vendor/jquery.min.js"></script>
+<script src="/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,56 @@
+@model List<Appointment>
+@{
+    ViewData["Title"] = "Randevular";
+    var manages = User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Vet);
+}
+<section class="section">
+    <header class="page-head"><div><p class="eyebrow">KLİNİK TAKVİMİ</p><h1>Randevular</h1></div>
+        @if (User.IsInRole(Roles.Member)) { <a class="btn btn-primary" href="/randevular/yeni">Yeni randevu</a> }
+    </header>
+    @if (Model.Count == 0) { <div class="empty">Henüz randevu bulunmuyor.</div> }
+    <div class="booking-list">
+        @foreach (var a in Model)
+        {
+            <article class="panel booking">
+                <div class="date-card"><strong>@a.StartsAt.ToString("dd")</strong><span>@a.StartsAt.ToString("MMM yyyy")</span></div>
+                <div class="booking-info">
+                    <h2>@a.Pet.Name <span class="muted">/</span> @a.ClinicService.Name</h2>
+                    <p>@a.Veterinarian.Name · @a.StartsAt.ToString("HH:mm") – @a.EndsAt.ToString("HH:mm") · @a.DurationMinutes dk · @a.Price.ToString("N2") ₺</p>
+                    @if (a.Status == AppointmentStatus.Tamamlandı && !string.IsNullOrWhiteSpace(a.ExaminationNote))
+                    { <div class="note"><strong>Muayene notu</strong><p>@a.ExaminationNote</p></div> }
+                    @if (manages && (a.Status == AppointmentStatus.Tamamlandı ||
+                        (a.Status == AppointmentStatus.Onaylandı && a.StartsAt <= ClinicClock.Now)))
+                    {
+                        <form class="fields exam-form" action="/randevular/@a.Id/durum" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="status" value="@((int)AppointmentStatus.Tamamlandı)">
+                            <label for="exam-@a.Id">Muayene notu</label>
+                            <textarea id="exam-@a.Id" name="note" class="form-control" maxlength="2000" rows="3">@a.ExaminationNote</textarea>
+                            <button class="btn btn-primary">@(a.Status == AppointmentStatus.Tamamlandı ? "Notu güncelle" : "Muayeneyi tamamla")</button>
+                        </form>
+                    }
+                </div>
+                <div class="booking-actions">
+                    <span class="status status-@((int)a.Status)">@a.Status</span>
+                    @if (manages && a.Status == AppointmentStatus.Bekliyor)
+                    {
+                        <form class="row-actions" action="/randevular/@a.Id/durum" method="post">
+                            @Html.AntiForgeryToken()
+                            <button name="status" value="@((int)AppointmentStatus.Onaylandı)" class="btn btn-primary">Onayla</button>
+                            <button name="status" value="@((int)AppointmentStatus.Reddedildi)" class="btn btn-danger-soft">Reddet</button>
+                        </form>
+                    }
+                    @if (!User.IsInRole(Roles.Vet) && a.Status == AppointmentStatus.Bekliyor)
+                    { <a class="btn btn-outline" href="/randevular/@a.Id/duzenle">Düzenle</a> }
+                    @if (User.IsInRole(Roles.Admin) || (User.IsInRole(Roles.Member) &&
+                        a.Status is AppointmentStatus.Bekliyor or AppointmentStatus.Reddedildi))
+                    {
+                        <form action="/randevular/@a.Id/sil" method="post" data-confirm>
+                            @Html.AntiForgeryToken()<button class="btn btn-danger-soft">Sil</button>
+                        </form>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+</section>

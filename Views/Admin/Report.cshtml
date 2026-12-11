@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Hizmet raporu"; }
+<section class="section">
+    <a class="back" href="/yonetim">← Yönetim</a>
+    <header class="page-head"><div><h1>Hizmet raporu</h1><p class="muted">Tamamlanan randevu sayısı ve kaydedilen ücretler.</p></div></header>
+    <p id="report-info" role="status">Rapor yükleniyor…</p>
+    <div class="table-wrap">
+       <table class="data-table"><thead><tr><th>Hizmet</th><th>Randevu sayısı</th><th>Ciro</th></tr></thead><tbody id="report-rows"></tbody></table>
+    </div>
+    <noscript><p>Raporu görüntülemek için JavaScript’i etkinleştirin.</p></noscript>
+</section>

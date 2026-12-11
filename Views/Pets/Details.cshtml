@@ -1,0 +1,43 @@
+@model PetDetail
+@{ ViewData["Title"] = Model.Pet.Name; var pet = Model.Pet.Id; }
+<section class="section">
+    <a class="back" href="/hayvanlar">← Hayvan listesi</a>
+    <header class="page-head">
+        <div><p class="eyebrow">HASTA KARTI · #@pet</p><h1>@Model.Pet.Name</h1><p class="muted">@Model.Pet.Species · @Model.Pet.Breed · @Model.Pet.WeightKg.ToString("0.##") kg · @Model.Pet.BirthDate.ToString("dd.MM.yyyy")</p></div>
+        @if (!User.IsInRole(Roles.Vet))
+        {
+            <div class="actions"><a class="btn btn-outline" href="/hayvanlar/@pet/duzenle">Düzenle</a>
+                <form action="/hayvanlar/@pet/sil" method="post" data-confirm>@Html.AntiForgeryToken()<button class="btn btn-danger-soft">Sil</button></form>
+            </div>
+        }
+    </header>
+    <article class="panel records">
+        <header class="page-head"><div><h2>Aşı kayıtları</h2></div>
+            @if (Model.CanManageVaccines) { <a class="btn btn-primary" href="/hayvanlar/@pet/asilar/yeni">Aşı kaydı ekle</a> }
+        </header>
+        @if (Model.Vaccines.Count == 0) { <p class="muted">Henüz aşı kaydı yok.</p> }
+        else
+        {
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Aşı</th><th>Uygulama</th><th>Sonraki doz</th>@if (Model.CanManageVaccines) {<th>İşlemler</th>}</tr></thead><tbody>
+            @foreach (var v in Model.Vaccines)
+            {
+                <tr><td>@v.Name</td><td>@v.AppliedOn.ToString("dd.MM.yyyy")</td><td>@(v.NextDoseOn?.ToString("dd.MM.yyyy") ?? "—")</td>
+                @if (Model.CanManageVaccines)
+                {
+                    <td><div class="row-actions"><a class="btn btn-outline" href="/hayvanlar/@pet/asilar/@v.Id">Düzenle</a>
+                        <form action="/hayvanlar/@pet/asilar/@v.Id/sil" method="post" data-confirm>@Html.AntiForgeryToken()<button class="btn btn-danger-soft">Sil</button></form>
+                    </div></td>
+                }</tr>
+            }
+            </tbody></table></div>
+        }
+    </article>
+    <article class="panel records">
+        <header class="page-head"><div><h2>Randevu geçmişi</h2></div></header>
+        @if (Model.Appointments.Count == 0) { <p class="muted">Henüz randevu yok.</p> }
+        @foreach (var a in Model.Appointments)
+        {
+            <div class="record-row"><a href="/randevular?id=@a.Id">@a.ClinicService.Name · @a.StartsAt.ToString("dd.MM.yyyy HH:mm")</a><span class="status status-@((int)a.Status)">@a.Status</span></div>
+        }
+    </article>
+</section>

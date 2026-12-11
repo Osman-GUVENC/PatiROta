@@ -1,0 +1,29 @@
+@model TablePage
+@{ ViewData["Title"] = Model.Title; }
+<section class="section">
+    @if (Model.BackUrl is not null) { <a class="back" href="@Model.BackUrl">← Yönetim</a> }
+    <header class="page-head">
+        <div><h1>@Model.Title</h1>@if (Model.Hint is not null) { <p class="muted">@Model.Hint</p> }</div>
+        @if (Model.AddUrl is not null) { <a class="btn btn-primary" href="@Model.AddUrl">@Model.AddText</a> }
+    </header>
+    @if (Model.Rows.Count == 0) { <div class="empty">Henüz kayıt bulunmuyor.</div> }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data-table"><thead><tr>@foreach (var col in Model.Columns) { <th scope="col">@col</th> }<th scope="col">İşlemler</th></tr></thead>
+                <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        @foreach (var cell in row.Cells) { <td>@cell</td> }
+                        <td><div class="row-actions">
+                            @if (row.EditUrl is not null) { <a class="btn btn-outline" href="@row.EditUrl">Düzenle</a> }
+                            @if (row.DeleteUrl is not null) { <form action="@row.DeleteUrl" method="post" data-confirm>@Html.AntiForgeryToken()<button class="btn btn-danger-soft">Sil</button></form> }
+                        </div></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

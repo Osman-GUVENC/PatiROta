@@ -1,0 +1,19 @@
+@model AdminSummary
+@{ ViewData["Title"] = "Klinik yönetimi"; }
+<section class="section">
+    <header class="page-head"><div><p class="eyebrow">YÖNETİM PANELİ</p><h1>Klinik yönetimi</h1></div><a class="btn btn-primary" href="/randevular">Randevu listesi</a></header>
+    <div class="stats">
+        <article class="panel"><span>Randevu</span><strong>@Model.Appointments</strong></article>
+        <article class="panel"><span>Onay bekliyor</span><strong>@Model.Waiting</strong></article>
+        <article class="panel"><span>Evcil hayvan</span><strong>@Model.Pets</strong></article>
+        <article class="panel"><span>Veteriner hekim</span><strong>@Model.Vets</strong></article>
+    </div>
+    <div class="cards admin-links">
+        <a class="panel" href="/yonetim/klinik"><h2>Klinik bilgileri</h2><p>Adres ve çalışma saatleri</p><span aria-hidden="true">→</span></a>
+        <a class="panel" href="/yonetim/hizmetler"><h2>Hizmetler</h2><p>Süre, ücret ve randevu durumu</p><span aria-hidden="true">→</span></a>
+        <a class="panel" href="/yonetim/hekimler"><h2>Veteriner hekimler</h2><p>Hesaplar, uzmanlık ve hizmetler</p><span aria-hidden="true">→</span></a>
+        <a class="panel" href="/yonetim/saatler"><h2>Hekim müsaitliği</h2><p>Haftalık çalışma aralıkları</p><span aria-hidden="true">→</span></a>
+        <a class="panel" href="/hayvanlar"><h2>Hasta kayıtları</h2><p>Evcil hayvanlar ve aşı geçmişi</p><span aria-hidden="true">→</span></a>
+        <a class="panel" href="/yonetim/rapor"><h2>Hizmet raporu</h2><p>Tamamlanan randevular ve ciro</p><span aria-hidden="true">→</span></a>
+    </div>
+</section>
