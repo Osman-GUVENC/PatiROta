@@ -1,0 +1,3 @@
+[Öğrenci numarası]
+[Adı Soyadı]
+[GitHub deposunun adresi]
