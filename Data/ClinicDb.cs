@@ -18,6 +18,7 @@ public sealed class ClinicDb(DbContextOptions<ClinicDb> options) : IdentityDbCon
     {
         base.OnModelCreating(model);
         model.Entity<ClinicSettings>().HasData(new ClinicSettings());
+        model.Entity<Veterinarian>().HasMany(v => v.Services).WithMany();
         model.Entity<Veterinarian>().HasIndex(v => v.UserId).IsUnique();
         model.Entity<Veterinarian>().HasOne(v => v.User).WithMany().OnDelete(DeleteBehavior.Restrict);
         model.Entity<Pet>().HasOne(p => p.Owner).WithMany().OnDelete(DeleteBehavior.Restrict);

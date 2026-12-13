@@ -17,6 +17,21 @@ namespace PatiRota.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
+            modelBuilder.Entity("ClinicServiceVeterinarian", b =>
+                {
+                    b.Property<int>("ServicesId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("VeterinarianId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("ServicesId", "VeterinarianId");
+
+                    b.HasIndex("VeterinarianId");
+
+                    b.ToTable("ClinicServiceVeterinarian");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -299,12 +314,7 @@ namespace PatiRota.Data.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("VeterinarianId")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("VeterinarianId");
 
                     b.ToTable("Services");
                 });
@@ -468,6 +478,21 @@ namespace PatiRota.Data.Migrations
                     b.ToTable("Veterinarians");
                 });
 
+            modelBuilder.Entity("ClinicServiceVeterinarian", b =>
+                {
+                    b.HasOne("PatiRota.ClinicService", null)
+                        .WithMany()
+                        .HasForeignKey("ServicesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PatiRota.Veterinarian", null)
+                        .WithMany()
+                        .HasForeignKey("VeterinarianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -557,13 +582,6 @@ namespace PatiRota.Data.Migrations
                     b.Navigation("Veterinarian");
                 });
 
-            modelBuilder.Entity("PatiRota.ClinicService", b =>
-                {
-                    b.HasOne("PatiRota.Veterinarian", null)
-                        .WithMany("Services")
-                        .HasForeignKey("VeterinarianId");
-                });
-
             modelBuilder.Entity("PatiRota.Pet", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Owner")
@@ -606,11 +624,6 @@ namespace PatiRota.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("PatiRota.Veterinarian", b =>
-                {
-                    b.Navigation("Services");
                 });
 #pragma warning restore 612, 618
         }
