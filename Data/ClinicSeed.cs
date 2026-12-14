@@ -20,6 +20,7 @@ public static class ClinicSeed
 
         var demo = config["Demo:Password"];
         if (!development || string.IsNullOrWhiteSpace(demo)) return;
+        const string demoVetName = "Prof. Dr. Osman GÜVENÇ";
         var vet = await Account("hekim@patirota.test", demo, Roles.Vet);
         var member = await Account("uye@patirota.test", demo, Roles.Member);
 
@@ -31,13 +32,18 @@ public static class ClinicSeed
                 new ClinicService { Name = "Diş kontrolü", Description = "Ağız ve diş sağlığının değerlendirilmesi.", DurationMinutes = 45, Price = 900 });
             await db.SaveChangesAsync();
         }
-        if (!await db.Veterinarians.AnyAsync(v => v.UserId == vet.Id))
+        var existingVet = await db.Veterinarians.SingleOrDefaultAsync(v => v.UserId == vet.Id);
+        if (existingVet is null)
         {
-            var physician = new Veterinarian { UserId = vet.Id, Name = "Dr. Deniz Aras",
+            var physician = new Veterinarian { UserId = vet.Id, Name = demoVetName,
                 Specialty = "Küçük hayvan sağlığı", Services = await db.Services.ToListAsync() };
             db.Veterinarians.Add(physician);
             foreach (var day in Enum.GetValues<DayOfWeek>().Where(d => d != DayOfWeek.Sunday))
                 db.Shifts.Add(new Shift { Veterinarian = physician, Day = day, From = new(9, 0), Until = new(17, 0) });
+        }
+        else if (existingVet.Name == "Dr. Deniz Aras")
+        {
+            existingVet.Name = demoVetName;
         }
         if (!await db.Pets.AnyAsync(p => p.OwnerId == member.Id))
         {

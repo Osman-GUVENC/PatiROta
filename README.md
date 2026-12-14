@@ -79,7 +79,7 @@ Demo verisiyle örnek HTTP 200 yanıtı:
 
 ```json
 [
-  { "id": 1, "ad": "Dr. Deniz Aras", "uzmanlik": "Küçük hayvan sağlığı" }
+  { "id": 1, "ad": "Prof. Dr. Osman GÜVENÇ", "uzmanlik": "Küçük hayvan sağlığı" }
 ]
 ```
 
