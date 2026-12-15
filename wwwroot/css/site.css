@@ -9,7 +9,7 @@ main.shell{flex:1;padding-bottom:36px}
 .topbar{background:#f7fdfc;border-bottom:1px solid var(--edge)}
 .nav-shell,.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
 .brand{display:inline-flex;align-items:center;gap:0;font-weight:760;font-size:1.45rem;letter-spacing:-.06em;text-decoration:none;color:var(--ink);white-space:nowrap}
-.brand>span:last-child{color:#0b8190}.brand-mark{display:grid;place-items:center;width:36px;height:36px;margin-right:9px;background:var(--forest);color:#eefcfb;border-radius:11px;font-size:1.1rem}
+.wordmark{color:var(--ink)}.brand-pro{color:#007b88}.brand-mark{display:grid;place-items:center;width:36px;height:36px;margin-right:9px;background:var(--forest);color:#eefcfb;border-radius:11px;font-size:1.1rem}
 .site-nav,.actions,.row-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .site-nav{gap:20px;justify-content:flex-end}.site-nav>a:not(.btn){font-weight:600;color:var(--muted);text-decoration:none}
 .site-nav>a:hover,.admin-links a:hover{text-decoration:underline}

@@ -32,7 +32,9 @@ builder.Services.AddAuthorization(options => options.AddPolicy("McpMember", poli
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<RecordService>();
-builder.Services.AddMcpServer().WithHttpTransport(options => options.Stateless = true)
+builder.Services.AddMcpServer(options =>
+    options.ServerInfo = new() { Name = "PatiROta", Version = "1.0.0" })
+    .WithHttpTransport(options => options.Stateless = true)
     .WithToolsFromAssembly();
 
 var app = builder.Build();

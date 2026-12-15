@@ -15,7 +15,7 @@ public enum AppointmentStatus { Bekliyor, Onaylandı, Reddedildi, Tamamlandı }
 public class ClinicSettings
 {
     public int Id { get; set; } = 1;
-    [Required, StringLength(100)] public string Name { get; set; } = "PatiRota Veteriner Kliniği";
+    [Required, StringLength(100)] public string Name { get; set; } = "PatiROta Veteriner Kliniği";
     [Required, StringLength(120)] public string Address { get; set; } = "Sakarya";
     public TimeOnly Opens { get; set; } = new(9, 0);
     public TimeOnly Closes { get; set; } = new(18, 0);

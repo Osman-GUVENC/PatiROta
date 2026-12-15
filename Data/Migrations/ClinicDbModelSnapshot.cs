@@ -354,7 +354,7 @@ namespace PatiRota.Data.Migrations
                             Id = 1,
                             Address = "Sakarya",
                             Closes = new TimeOnly(18, 0, 0),
-                            Name = "PatiRota Veteriner Kliniği",
+                            Name = "PatiROta Veteriner Kliniği",
                             Opens = new TimeOnly(9, 0, 0),
                             SundayOpen = false
                         });

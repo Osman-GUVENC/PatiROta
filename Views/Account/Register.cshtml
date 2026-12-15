@@ -1,7 +1,7 @@
 @model RegisterInput
 @{ ViewData["Title"] = "Kayıt ol"; }
 <section class="narrow section">
-    <header class="page-head"><div><p class="eyebrow">PATİROTA HESABI</p><h1>Hesap oluştur</h1></div></header>
+    <header class="page-head"><div><p class="eyebrow">PatiROta hesabı</p><h1>Hesap oluştur</h1></div></header>
     <form asp-action="Register" method="post" class="panel fields" data-register>
         <div asp-validation-summary="All" class="validation" role="alert"></div>
         <label asp-for="Email"></label><input asp-for="Email" class="form-control" type="email" required maxlength="150" autocomplete="email">

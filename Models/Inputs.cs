@@ -25,6 +25,7 @@ public sealed class BookingInput
 }
 
 public sealed record SlotDto(int VeterinarianId, string Veterinarian, DateTime StartsAt, DateTime EndsAt);
+public sealed record VeterinarianDto(int Id, string Ad, string Uzmanlik);
 public sealed record VaccineDto(string Name, DateOnly AppliedOn, DateOnly? NextDoseOn, bool Upcoming);
 public sealed record AppointmentDto(int Id, string Pet, string Service, string Veterinarian, DateTime StartsAt, DateTime EndsAt, int DurationMinutes, decimal Price, string Status);
 public sealed record ReportRow(string Name, int Count, decimal Revenue);

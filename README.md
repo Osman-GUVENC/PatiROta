@@ -1,11 +1,11 @@
-# PatiRota | Veteriner Kliniği Randevu ve Hasta Takip Sistemi
+# PatiROta | Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
 - Öğrenci numarası: [doldur]
 - Adı soyadı: [doldur]
 - Ders grubu: [doldur]
 - GitHub bağlantısı: [doldur]
 
-PatiRota, tek bir veteriner kliniğinde randevu, muayene ve aşı kayıtlarını yönetir. Hayvan sahibi uygun saatleri görüp randevu alır ve sağlık geçmişini inceler. Veteriner kendi randevularını yönetir, muayene notu ve aşı kaydı girer. Yönetici klinik bilgilerini, hekimleri, hizmetleri, müsaitlik saatlerini, randevuları ve raporları yönetir.
+PatiROta, tek bir veteriner kliniğinde randevu, muayene ve aşı kayıtlarını yönetir. Hayvan sahibi uygun saatleri görüp randevu alır ve sağlık geçmişini inceler. Veteriner kendi randevularını yönetir, muayene notu ve aşı kaydı girer. Yönetici klinik bilgilerini, hekimleri, hizmetleri, müsaitlik saatlerini, randevuları ve raporları yönetir.
 
 ## Çalıştırma
 
@@ -27,7 +27,7 @@ Başlangıçta EF Core migration uygulanır ve yerel `patirota.db` oluşur. Yön
 
 | Ana sayfa | Yönetim |
 | --- | --- |
-| ![PatiRota ana sayfası](docs/screenshots/ana-sayfa.png) | ![Klinik yönetim paneli](docs/screenshots/yonetim.png) |
+| ![PatiROta ana sayfası](docs/screenshots/ana-sayfa.png) | ![Klinik yönetim paneli](docs/screenshots/yonetim.png) |
 
 ![Randevu oluşturma ekranı](docs/screenshots/randevu.png)
 

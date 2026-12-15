@@ -15,7 +15,7 @@ public sealed class ApiController(ClinicDb db, BookingService bookings, RecordSe
     [HttpGet("veterinerler")]
     public async Task<IActionResult> Veterinarians([FromQuery] int? hizmetId) =>
         Ok(await db.Veterinarians.Where(v => !hizmetId.HasValue || v.Services.Any(s => s.Active && s.Id == hizmetId))
-            .OrderBy(v => v.Name).Select(v => new { v.Id, Ad = v.Name, Uzmanlik = v.Specialty }).ToListAsync());
+            .OrderBy(v => v.Name).Select(v => new VeterinarianDto(v.Id, v.Name, v.Specialty)).ToListAsync());
 
     [HttpGet("uygun-saatler")]
     public async Task<IActionResult> Slots([FromQuery] int hizmetId, [FromQuery] DateOnly tarih, [FromQuery] int? randevuId)

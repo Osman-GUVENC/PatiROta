@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@(ViewData["Title"] ?? "Veteriner Kliniği") · PatiRota</title>
+    <title>@(ViewData["Title"] ?? "Veteriner Kliniği") · PatiROta</title>
     <link rel="stylesheet" href="/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="/css/site.css" asp-append-version="true">
 </head>
@@ -11,7 +11,7 @@
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="topbar">
     <div class="shell nav-shell">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✚</span>Pati<span>Rota</span></a>
+        <a class="brand" href="/" aria-label="PatiROta ana sayfa"><span class="brand-mark" aria-hidden="true">✚</span><partial name="_Wordmark" /></a>
         <nav class="site-nav" aria-label="Ana menü">
             @if (User.Identity?.IsAuthenticated == true)
             {
@@ -36,7 +36,7 @@
     @if (TempData["Error"] is string error) { <div class="feedback error" role="alert">@error</div> }
     @RenderBody()
 </main>
-<footer><div class="shell footer-inner"><strong>PatiRota</strong><span>Veteriner kliniği randevu ve hasta takibi</span></div></footer>
+<footer><div class="shell footer-inner"><strong><partial name="_Wordmark" /></strong><span>Veteriner kliniği randevu ve hasta takibi</span></div></footer>
 <script src="/vendor/jquery.min.js"></script>
 <script src="/js/site.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)
