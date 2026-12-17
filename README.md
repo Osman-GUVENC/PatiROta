@@ -1,8 +1,8 @@
 # PatiROta | Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-- Öğrenci numarası: [doldur]
-- Adı soyadı: [doldur]
-- Ders grubu: [doldur]
+- Öğrenci numarası: B241210018
+- Adı soyadı: Osman GÜVENÇ
+- Ders grubu: 1A
 - GitHub bağlantısı: <https://github.com/Osman-GUVENC/PatiROta>
 
 PatiROta, tek bir veteriner kliniğinde randevu, muayene ve aşı kayıtlarını yönetir. Hayvan sahibi uygun saatleri görüp randevu alır ve sağlık geçmişini inceler. Veteriner kendi randevularını yönetir, muayene notu ve aşı kaydı girer. Yönetici klinik bilgilerini, hekimleri, hizmetleri, müsaitlik saatlerini, randevuları ve raporları yönetir.
