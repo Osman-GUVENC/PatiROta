@@ -10,16 +10,17 @@ PatiROta, tek bir veteriner kliniğinde randevu, muayene ve aşı kayıtlarını
 ## Çalıştırma
 
 1. [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) kurun ve terminali `PatiRota.csproj` dosyasının bulunduğu klasörde açın.
-2. Yerel yönetici hesabını ilk çalıştırmadan önce yapılandırın. `NUMARANIZ` yerine öğrenci numaranızı girin. Ödevde verilen yönetici parolasını yalnızca yerel gösterim için kullanın.
-3. Uygulamayı çalıştırıp [localhost:5096](http://localhost:5096) adresini açın. Windows'ta yönetici ayarı yapıldıktan sonra sonraki açılışlar için `Baslat.cmd` de kullanılabilir.
+2. Aşağıdaki komutlarla ödevde istenen yerel yönetici hesabını yapılandırıp uygulamayı başlatın. Hesap için bu projeyi teslim eden öğrencinin yukarıda belirtilen numarasından oluşturulan okul e-postası kullanılır.
+3. [localhost:5096](http://localhost:5096) adresini açın. Yönetim panelini incelemek için **Giriş yap** ekranında aşağıda ayarlanan e-posta ve şifreyi kullanın. Hayvan sahipleri kendi e-postalarıyla **Kayıt ol** ekranında üye olabilir.
 
 ```powershell
-dotnet user-secrets set "Admin:Email" "NUMARANIZ@sakarya.edu.tr"
+$projeOgrenciNumarasi = "B241210018"
+dotnet user-secrets set "Admin:Email" "$projeOgrenciNumarasi@sakarya.edu.tr"
 dotnet user-secrets set "Admin:Password" "sau"
 dotnet run
 ```
 
-Başlangıçta EF Core migration uygulanır ve yerel `patirota.db` oluşur. Yönetici hesabı ilk açılışta oluşturulur. Sonraki açılışlarda aynı hesap korunur.
+Bu hesap ve şifre yerel gösterim içindir. İlk çalıştırmada EF Core migration uygulanır, `patirota.db` veritabanı ve yönetici hesabı oluşturulur. Windows'ta sonraki açılışlar için `Baslat.cmd` kullanılabilir.
 
 İsteğe bağlı demo için ilk çalıştırmadan önce `dotnet user-secrets set "Demo:Password" "SizinBelirlediginizSifre"` komutunu çalıştırın. Uygulama geliştirme ortamında `uye@patirota.test` ve `hekim@patirota.test` hesaplarını, Pamuk adlı hayvanı, bir aşı kaydını, üç hizmeti ve müsaitlik aralıklarını ekler. İki demo hesabı da sizin belirlediğiniz parolayı kullanır. Boş veritabanıyla başlamak için `Demo:Password` ayarını atlayın ve yönetim panelinden hizmet, hekim ve müsaitlik ekleyin.
 
